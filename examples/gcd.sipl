@@ -1,0 +1,6 @@
+// Алгоритм Евклида для A и B
+while A != B do
+  if A > B then
+    A := A - B
+  else
+    B := B - A
