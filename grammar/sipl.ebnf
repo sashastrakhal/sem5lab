@@ -1,0 +1,30 @@
+program     ::= stmt_list EOF ;
+
+stmt_list   ::= stmt ( ";" stmt )* [ ";" ] ;
+
+stmt        ::= "skip"
+              | IDENT ":=" aexp
+              | "if" bexp "then" stmt "else" stmt
+              | "while" bexp "do" stmt
+              | "begin" stmt_list "end" ;
+
+bexp        ::= bterm ( "or" bterm )* ;
+bterm       ::= bfactor ( "and" bfactor )* ;
+bfactor     ::= "not" bfactor
+              | "true"
+              | "false"
+              | "(" bexp ")"
+              | aexp relop aexp ;
+
+relop       ::= "=" | "!=" | "<>" | "<" | "<=" | ">" | ">=" ;
+
+aexp        ::= term ( ( "+" | "-" ) term )* ;
+term        ::= factor ( ( "*" | "/" | "%" ) factor )* ;
+factor      ::= "-" factor
+              | NUMBER
+              | IDENT
+              | "(" aexp ")" ;
+
+IDENT       ::= [A-Za-z_][A-Za-z0-9_]* ;
+NUMBER      ::= [0-9]+ ;
+COMMENT     ::= "//" [^\n]* | "(*" .* "*)" ;
