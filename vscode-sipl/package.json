@@ -1,0 +1,47 @@
+{
+  "name": "sipl-debugger",
+  "displayName": "SIPL Debugger",
+  "description": "DAP debugger client for SIPL Language Toolkit",
+  "version": "0.6.0",
+  "publisher": "knu-tp",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Debuggers"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "sipl",
+        "extensions": [".sipl"]
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "sipl",
+        "label": "SIPL Debug",
+        "program": "sipl-dap",
+        "configurationAttributes": {
+          "launch": {
+            "required": ["program"],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Path to .sipl file",
+                "default": "${file}"
+              },
+              "vars": {
+                "type": "object",
+                "description": "Initial integer variables",
+                "default": {}
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": true
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}
